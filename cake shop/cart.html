@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Cart | Sneaker Shop</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .cart-page {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+    
+    .cart-container {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 2rem;
+    }
+    
+    .cart-item {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      padding: 1rem;
+      border-bottom: 1px solid #eee;
+    }
+    
+    .cart-item img {
+      width: 100px;
+      height: 100px;
+      object-fit: contain;
+    }
+    
+    .cart-item-info {
+      flex-grow: 1;
+    }
+    
+    .cart-item-title {
+      font-weight: bold;
+      margin-bottom: 0.5rem;
+    }
+    
+    .cart-item-price {
+      color: #e74c3c;
+      font-weight: bold;
+    }
+    
+    .cart-item-size {
+      color: #7f8c8d;
+      font-size: 0.9rem;
+    }
+    
+    .quantity-selector {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin: 0.5rem 0;
+    }
+    
+    .quantity-btn {
+      width: 25px;
+      height: 25px;
+      border: 1px solid #ddd;
+      background: #f5f5f5;
+      cursor: pointer;
+      border-radius: 3px;
+    }
+    
+    .remove-btn {
+      background: #e74c3c;
+      color: white;
+      border: none;
+      padding: 0.3rem 0.6rem;
+      border-radius: 3px;
+      cursor: pointer;
+    }
+    
+    .cart-summary {
+      background: #f9f9f9;
+      padding: 1.5rem;
+      border-radius: 8px;
+      height: fit-content;
+      position: sticky;
+      top: 1rem;
+    }
+    
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin: 1rem 0;
+    }
+    
+    .summary-row.total {
+      font-weight: bold;
+      font-size: 1.1rem;
+      padding-top: 1rem;
+      border-top: 1px solid #eee;
+    }
+    
+    .checkout-btn {
+      width: 100%;
+      padding: 0.8rem;
+      background: #2c3e50;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      font-size: 1rem;
+      cursor: pointer;
+      margin-top: 1rem;
+      transition: background 0.3s;
+    }
+    
+    .checkout-btn:hover {
+      background: #1a252f;
+    }
+    
+    .empty-cart-message {
+      text-align: center;
+      padding: 3rem 0;
+      grid-column: 1 / -1;
+    }
+    
+    .empty-cart-message p {
+      margin-bottom: 1rem;
+      font-size: 1.1rem;
+    }
+    
+    .btn {
+      display: inline-block;
+      padding: 0.5rem 1rem;
+      background: #2c3e50;
+      color: white;
+      text-decoration: none;
+      border-radius: 4px;
+    }
+    
+    @media (max-width: 768px) {
+      .cart-container {
+        grid-template-columns: 1fr;
+      }
+      
+      .cart-item {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="header-content">
+        <div class="logo">
+          <img src="https://cdn-icons-png.flaticon.com/512/3081/3081985.png" alt="Cake Icon">
+          <span>Sweet Delights</span>
+        </div>
+        <nav>
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+          <a href="faq.html">FAQ</a>
+          <span id="auth-links">
+            <script>
+              const authLinks = document.getElementById("auth-links");
+              const user = localStorage.getItem("currentUser");
+
+              if (user) {
+                authLinks.innerHTML = `
+                  <a href="#" onclick="logout()">Logout from </a>
+                  <span> ${user}</span>
+                `;
+              } else {
+                authLinks.innerHTML = `
+                  <a href="auth/login.html">Login</a>
+                `;
+              }
+
+              function logout() {
+                localStorage.removeItem("currentUser");
+                window.location.reload();
+              }
+            </script>
+          </span>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="cart-page">
+    <h1>Your Shopping Cart</h1>
+    
+    <div class="cart-container">
+      <div id="cart-items-container">
+        <!-- Cart items will be loaded here -->
+      </div>
+      
+      <div class="cart-summary">
+        <h2>Order Summary</h2>
+        <div class="summary-row">
+          <span>Subtotal:</span>
+          <span id="cart-subtotal">$0.00</span>
+        </div>
+        <div class="summary-row">
+          <span>Shipping:</span>
+          <span>$5.99</span>
+        </div>
+        <div class="summary-row total">
+          <span>Total:</span>
+          <span id="cart-total">$5.99</span>
+        </div>
+        <button id="checkout-btn" class="checkout-btn">Proceed to Checkout</button>
+      </div>
+    </div>
+  </main>
+
+
+  <script src="auth.js"></script>
+  <script>
+    // Load cart when page loads
+    document.addEventListener('DOMContentLoaded', function() {
+      loadCart();
+      
+      // Setup checkout button
+      document.getElementById('checkout-btn').addEventListener('click', function() {
+        if (!isLoggedIn()) {
+          alert('Please login to checkout');
+          window.location.href = 'auth/login.html?return=cart.html';
+          return;
+        }
+        if (getCart().length === 0) {
+          alert('Your cart is empty');
+          return;
+        }
+        window.location.href = 'checkout.html';
+      });
+    });
+
+    function loadCart() {
+      const cart = getCart();
+      const container = document.getElementById('cart-items-container');
+      const subtotalEl = document.getElementById('cart-subtotal');
+      const totalEl = document.getElementById('cart-total');
+      
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="empty-cart-message">
+            <p>Your cart is empty</p>
+            <a href="index.html" class="btn">Continue Shopping</a>
+          </div>
+        `;
+        subtotalEl.textContent = '$0.00';
+        totalEl.textContent = '$5.99';
+        return;
+      }
+
+      let html = '';
+      let subtotal = 0;
+      
+      cart.forEach(item => {
+        subtotal += item.price * (item.quantity || 1);
+        html += `
+          <div class="cart-item" data-id="${item.id}" data-size="${item.size || ''}">
+            <img src="${item.image}" alt="${item.title}">
+            <div class="cart-item-info">
+              <div class="cart-item-title">${item.title}</div>
+              <div class="cart-item-price">$${item.price.toFixed(2)}</div>
+              ${item.size ? `<div class="cart-item-size">Size: ${item.size}</div>` : ''}
+              <div class="quantity-selector">
+                <button class="quantity-btn" onclick="updateQuantity('${item.id}', '${item.size || ''}', ${(item.quantity || 1) - 1})">-</button>
+                <span>${item.quantity || 1}</span>
+                <button class="quantity-btn" onclick="updateQuantity('${item.id}', '${item.size || ''}', ${(item.quantity || 1) + 1})">+</button>
+              </div>
+            </div>
+            <button class="remove-btn" onclick="removeItem('${item.id}', '${item.size || ''}')">Remove</button>
+          </div>
+        `;
+      });
+
+      const shipping = 5.99;
+      const total = subtotal + shipping;
+      
+      container.innerHTML = html;
+      subtotalEl.textContent = `$${subtotal.toFixed(2)}`;
+      totalEl.textContent = `$${total.toFixed(2)}`;
+      
+      // Update cart counter in navigation
+      updateAuthLinks();
+    }
+
+    function updateQuantity(productId, size, newQuantity) {
+      if (newQuantity < 1) {
+        removeItem(productId, size);
+        return;
+      }
+      
+      const users = JSON.parse(localStorage.getItem("users")) || [];
+      const userIndex = users.findIndex(user => user.username === getCurrentUser());
+      
+      if (userIndex !== -1) {
+        const itemIndex = users[userIndex].cart.findIndex(
+          item => item.id === productId && item.size === size
+        );
+        
+        if (itemIndex !== -1) {
+          users[userIndex].cart[itemIndex].quantity = newQuantity;
+          localStorage.setItem("users", JSON.stringify(users));
+          loadCart();
+        }
+      }
+    }
+
+    function removeItem(productId, size) {
+      const users = JSON.parse(localStorage.getItem("users")) || [];
+      const userIndex = users.findIndex(user => user.username === getCurrentUser());
+      
+      if (userIndex !== -1) {
+        users[userIndex].cart = users[userIndex].cart.filter(
+          item => !(item.id === productId && item.size === size)
+        );
+        localStorage.setItem("users", JSON.stringify(users));
+        loadCart();
+      }
+    }
+
+    // Helper functions from auth.js
+    function getCurrentUser() {
+      return localStorage.getItem("currentUser");
+    }
+
+    function isLoggedIn() {
+      return !!getCurrentUser();
+    }
+
+    function getCart() {
+      const user = getCurrentUser();
+      if (!user) return [];
+      
+      const users = JSON.parse(localStorage.getItem("users")) || [];
+      const userObj = users.find(u => u.username === user);
+      return userObj ? userObj.cart || [] : [];
+    }
+
+    function updateAuthLinks() {
+      const authLinks = document.getElementById("auth-links");
+      const user = getCurrentUser();
+
+      if (authLinks) {
+        if (user) {
+          const cart = getCart();
+          const cartCount = cart.reduce((total, item) => total + (item.quantity || 1), 0);
+          
+          authLinks.innerHTML = `
+            <span>Welcome, ${user}</span>
+            <a href="#" onclick="logoutUser()">Logout</a>
+            <a href="cart.html">Cart (${cartCount})</a>
+          `;
+        } else {
+          authLinks.innerHTML = `
+            <a href="auth/login.html">Login</a>
+            <a href="auth/register.html">Register</a>
+          `;
+        }
+      }
+    }
+
+    function logoutUser() {
+      localStorage.removeItem("currentUser");
+      updateAuthLinks();
+      window.location.reload();
+    }
+  </script>
+
+  <footer>
+  <div>
+    <nav>
+      <a href="index.html" class="footer">Home</a>
+      <a href="about.html" class="footer">About</a>
+      <a href="contact.html" class="footer">Contact</a>
+      <a href="faq.html" class="footer">FAQ</a>
+    </nav>
+    <small class="footer">
+      Thanks for shopping with us.
+    </small>
+  </div>
+</footer>
+</body>
+</html>

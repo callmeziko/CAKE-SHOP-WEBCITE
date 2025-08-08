@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Details | Cake Shop</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Product Page Styles */
+    .product-container {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+    
+    .product-gallery {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    
+    .main-image img {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    
+    .thumbnails {
+      display: flex;
+      gap: 1rem;
+      overflow-x: auto;
+      padding-bottom: 1rem;
+    }
+    
+    .thumbnails img {
+      width: 80px;
+      height: 80px;
+      object-fit: cover;
+      border-radius: 4px;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: all 0.3s ease;
+    }
+    
+    .thumbnails img:hover,
+    .thumbnails img.active {
+      border-color: #e74c3c;
+      transform: scale(1.05);
+    }
+    
+    .product-details {
+      padding: 1rem;
+    }
+    
+    .price {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #e74c3c;
+      margin: 1rem 0;
+    }
+    
+    .description {
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+      color: #333;
+    }
+    
+    .flavor-selector {
+      margin: 1.5rem 0;
+    }
+    
+    .flavors {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+    
+    .flavors button {
+      padding: 0.5rem 1rem;
+      border: 1px solid #ddd;
+      background: #f5f5f5;
+      cursor: pointer;
+      border-radius: 4px;
+      transition: all 0.3s ease;
+    }
+    
+    .flavors button:hover {
+      background: #e0e0e0;
+    }
+    
+    .flavors button.selected {
+      background: #e74c3c;
+      color: white;
+      border-color: #e74c3c;
+    }
+    
+    .size-selector {
+      margin: 1.5rem 0;
+    }
+    
+    .sizes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+    
+    .sizes button {
+      padding: 0.5rem 1rem;
+      border: 1px solid #ddd;
+      background: #f5f5f5;
+      cursor: pointer;
+      border-radius: 4px;
+      transition: all 0.3s ease;
+    }
+    
+    .sizes button:hover {
+      background: #e0e0e0;
+    }
+    
+    .sizes button.selected {
+      background: #e74c3c;
+      color: white;
+      border-color: #e74c3c;
+    }
+    
+    .add-to-cart {
+      width: 100%;
+      padding: 1rem;
+      background: #e74c3c;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      font-size: 1rem;
+      cursor: pointer;
+      margin-top: 1rem;
+      transition: background 0.3s;
+    }
+    
+    .add-to-cart:hover {
+      background: #c0392b;
+    }
+
+    .cart-notification {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #e74c3c;
+      color: white;
+      padding: 1rem 2rem;
+      border-radius: 4px;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+      transition: opacity 0.5s;
+    }
+
+    .cart-notification.fade-out {
+      opacity: 0;
+    }
+    
+    @media (max-width: 768px) {
+      .product-container {
+        grid-template-columns: 1fr;
+      }
+      
+      .thumbnails {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+   <header>
+    <div class="container">
+      <div class="header-content">
+        <div class="logo">
+          <img src="https://cdn-icons-png.flaticon.com/512/3081/3081985.png" alt="Cake Icon">
+          <span>Sweet Delights</span>
+        </div>
+        <nav>
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+          <a href="faq.html">FAQ</a>
+          <a href="cart.html" class="cart-icon">🛒<span class="cart-count">0</span></a>
+          <span id="auth-links">
+            <script>
+              const authLinks = document.getElementById("auth-links");
+              const user = localStorage.getItem("currentUser");
+
+              if (user) {
+                authLinks.innerHTML = `
+                  <a href="#" onclick="logout()">Logout from </a>
+                  <span> ${user}</span>
+                `;
+              } else {
+                authLinks.innerHTML = `
+                  <a href="auth/login.html">Login</a>
+                `;
+              }
+
+              function logout() {
+                localStorage.removeItem("currentUser");
+                window.location.reload();
+              }
+            </script>
+          </span>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="product-container">
+    <div class="product-gallery">
+      <div class="main-image">
+        <img id="product-image" src="" alt="Cake Image">
+      </div>
+      <div class="thumbnails"></div>
+    </div>
+    
+    <div class="product-details">
+      <h1 id="product-title">Loading Cake Details...</h1>
+      <div id="product-price" class="price">$0.00</div>
+      <div id="product-description" class="description"></div>
+      
+      <div class="flavor-selector">
+        <h3>Select Flavor</h3>
+        <div class="flavors"></div>
+      </div>
+      
+      <div class="size-selector">
+        <h3>Select Size</h3>
+        <div class="sizes"></div>
+      </div>
+      
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+  </main>
+
+  <script>
+    // Cake Product Database
+    const products = {
+      'chocolate-overload': {
+        id: 'chocolate-overload',
+        title: 'Chocolate Overload Cake',
+        price: 45,
+        description: 'Rich chocolate cake with layers of chocolate ganache and chocolate buttercream. Topped with chocolate shavings and chocolate drizzle. A chocolate lover\'s dream!',
+        images: [
+          'https://images.unsplash.com/photo-1571115177098-24ec42ed204d?ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80'
+        ],
+        flavors: ['Double Chocolate', 'Chocolate Raspberry', 'Chocolate Mint'],
+        sizes: ['6" (Serves 8-10)', '8" (Serves 12-16)', '10" (Serves 20-24)']
+      },
+      'vanilla-dream': {
+        id: 'vanilla-dream',
+        title: 'Vanilla Dream Cake',
+        price: 40,
+        description: 'Light and fluffy vanilla cake with vanilla bean buttercream. Decorated with fresh flowers or custom decorations of your choice.',
+        images: [
+          'https://images.unsplash.com/photo-1558301211-0d8c8ddee6ec?ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80'
+        ],
+        flavors: ['Classic Vanilla', 'Vanilla Coconut', 'Vanilla Lemon'],
+        sizes: ['6" (Serves 8-10)', '8" (Serves 12-16)', '10" (Serves 20-24)']
+      },
+      'rainbow-sprinkle': {
+        id: 'rainbow-sprinkle',
+        title: 'Rainbow Sprinkle Cake',
+        price: 50,
+        description: 'Fun and colorful vanilla cake with rainbow sprinkles baked inside and out. Covered in vanilla buttercream and more rainbow sprinkles!',
+        images: [
+          'https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1050&q=80'
+        ],
+        flavors: ['Vanilla', 'Funfetti', 'Confetti'],
+        sizes: ['6" (Serves 8-10)', '8" (Serves 12-16)', '10" (Serves 20-24)']
+      },
+      'strawberry-shortcake': {
+        id: 'strawberry-shortcake',
+        title: 'Strawberry Shortcake',
+        price: 48,
+        description: 'Layers of vanilla cake, fresh strawberries, and whipped cream. Light and refreshing perfect for summer celebrations.',
+        images: [
+          'https://images.unsplash.com/photo-1562440499-64c9a111f713?ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80'
+        ],
+        flavors: ['Classic Strawberry', 'Mixed Berry', 'Strawberry Lemon'],
+        sizes: ['6" (Serves 8-10)', '8" (Serves 12-16)']
+      },
+      'red-velvet': {
+        id: 'red-velvet',
+        title: 'Red Velvet Cake',
+        price: 52,
+        description: 'Classic red velvet cake with cream cheese frosting. Elegant and delicious with its signature subtle cocoa flavor and velvety texture.',
+        images: [
+          'https://images.unsplash.com/photo-1614707267537-b85aaf00c4b7?ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80'
+        ],
+        flavors: ['Classic Red Velvet', 'Red Velvet Cheesecake', 'White Chocolate Red Velvet'],
+        sizes: ['6" (Serves 8-10)', '8" (Serves 12-16)', '10" (Serves 20-24)']
+      },
+      'classic-white': {
+        id: 'classic-white',
+        title: 'Classic White Wedding Cake',
+        price: 250,
+        description: 'Elegant white wedding cake with smooth fondant finish. Customizable tiers and decorations to match your wedding theme.',
+        images: [
+          'https://images.unsplash.com/photo-1495147466023-ac5c588e2e94?ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80'
+        ],
+        flavors: ['Vanilla Almond', 'White Chocolate', 'Coconut'],
+        sizes: ['1 Tier', '2 Tiers', '3 Tiers', '4+ Tiers (Custom)']
+      },
+
+      'floral-elegance': {
+    id: 'floral-elegance',
+    title: 'Floral Elegance Cake',
+    price: 300,
+    description: 'Beautiful wedding cake adorned with delicate sugar flowers and elegant piping. Customizable with fresh flowers to match your wedding theme.',
+    images: [
+      'https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?ixlib=rb-1.2.1&auto=format&fit=crop&w=1050&q=80'
+    ],
+    flavors: ['Vanilla Bean', 'Earl Grey', 'Lavender Honey'],
+    sizes: ['2 Tiers', '3 Tiers', '4+ Tiers (Custom)']
+  },
+      'naked-cake': {
+    id: 'naked-cake',
+    title: 'Naked Wedding Cake',
+    price: 280,
+    description: 'Rustic-chic naked cake with visible layers and minimal frosting. Decorated with fresh fruits, flowers, or greenery for a natural look.',
+    images: [
+      'https://images.unsplash.com/photo-1535254973040-607b474cb50d?ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80'
+    ],
+    flavors: ['Vanilla & Berry', 'Chocolate & Raspberry', 'Lemon & Blueberry'],
+    sizes: ['2 Tiers', '3 Tiers', '4+ Tiers (Custom)']
+  },
+  'modern-geometric': {
+    id: 'modern-geometric',
+    title: 'Modern Geometric Cake',
+    price: 350,
+    description: 'Contemporary wedding cake featuring clean lines, geometric patterns, and metallic accents. Perfect for modern weddings.',
+    images: [
+      'https://images.unsplash.com/photo-1517686469429-8bdb88b9f907?ixlib=rb-1.2.1&auto=format&fit=crop&w=1050&q=80'
+    ],
+    flavors: ['Dark Chocolate', 'Salted Caramel', 'Matcha Green Tea'],
+    sizes: ['2 Tiers', '3 Tiers', '4+ Tiers (Custom)']
+  },
+  'vanilla-cupcake': {
+    id: 'vanilla-cupcake',
+    title: 'Vanilla Cupcake',
+    price: 3,
+    description: 'Classic vanilla cupcake with fluffy vanilla buttercream. Available in various colors and sprinkles.',
+    images: [
+      'https://images.unsplash.com/photo-1603532648955-039310d9ed75?ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80'
+    ],
+    flavors: ['Classic Vanilla', 'Vanilla Bean', 'French Vanilla'],
+    sizes: ['Standard', 'Mini (12 pack)', 'Jumbo']
+  },
+  'chocolate-cupcake': {
+    id: 'chocolate-cupcake',
+    title: 'Chocolate Cupcake',
+    price: 3,
+    description: 'Rich chocolate cupcake with chocolate ganache frosting. Decadent and delicious!',
+    images: [
+      'https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80'
+    ],
+    flavors: ['Milk Chocolate', 'Dark Chocolate', 'Chocolate Hazelnut'],
+    sizes: ['Standard', 'Mini (12 pack)', 'Jumbo']
+  },
+  'red-velvet-cupcake': {
+    id: 'red-velvet-cupcake',
+    title: 'Red Velvet Cupcake',
+    price: 3.5,
+    description: 'Classic red velvet cupcake with cream cheese frosting. A customer favorite!',
+    images: [
+      'https://images.unsplash.com/photo-1614707267537-b85aaf00c4b7?ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80'
+    ],
+    flavors: ['Classic Red Velvet', 'White Chocolate Red Velvet'],
+    sizes: ['Standard', 'Mini (12 pack)', 'Jumbo']
+  },
+  'lemon-cupcake': {
+    id: 'lemon-cupcake',
+    title: 'Lemon Cupcake',
+    price: 3.5,
+    description: 'Zesty lemon cupcake with lemon cream cheese frosting. Topped with candied lemon peel.',
+    images: [
+      'https://images.unsplash.com/photo-1611293388250-580b08c4a145?ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80'
+    ],
+    flavors: ['Classic Lemon', 'Lemon Blueberry', 'Lemon Raspberry'],
+    sizes: ['Standard', 'Mini (12 pack)', 'Jumbo']
+  },
+  'carrot-cupcake': {
+    id: 'carrot-cupcake',
+    title: 'Carrot Cupcake',
+    price: 3.5,
+    description: 'Moist carrot cupcake with cream cheese frosting and walnut pieces. A healthier indulgence!',
+    images: [
+      'https://images.unsplash.com/photo-1611273426858-450d8e3c9fce?ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80'
+    ],
+    flavors: ['Classic Carrot', 'Carrot Pineapple', 'Spiced Carrot'],
+    sizes: ['Standard', 'Mini (12 pack)', 'Jumbo']
+  }
+};
+    
+
+    // Get product ID from URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const productId = urlParams.get('id');
+
+    // Display product data
+    function loadProduct() {
+      if (!productId) {
+        window.location.href = '404.html';
+        return;
+      }
+
+      const product = products[productId];
+      
+      if (!product) {
+        window.location.href = '404.html';
+        return;
+      }
+
+      // Update page content
+      document.title = `${product.title} | Cake Shop`;
+      document.getElementById('product-title').textContent = product.title;
+      document.getElementById('product-price').textContent = `$${product.price}`;
+      document.getElementById('product-description').textContent = product.description;
+      
+      // Set main image
+      const mainImg = document.getElementById('product-image');
+      mainImg.src = product.images[0];
+      mainImg.alt = product.title;
+      
+      // Create thumbnails
+      const thumbnails = document.querySelector('.thumbnails');
+      thumbnails.innerHTML = '';
+      
+      product.images.forEach((img, index) => {
+        const thumb = document.createElement('img');
+        thumb.src = img;
+        thumb.alt = `${product.title} - View ${index + 1}`;
+        thumb.addEventListener('click', () => {
+          mainImg.src = img;
+          // Highlight selected thumbnail
+          document.querySelectorAll('.thumbnails img').forEach(t => t.classList.remove('active'));
+          thumb.classList.add('active');
+        });
+        if (index === 0) thumb.classList.add('active');
+        thumbnails.appendChild(thumb);
+      });
+      
+      // Create flavor options
+      const flavorsContainer = document.querySelector('.flavors');
+      flavorsContainer.innerHTML = '';
+      
+      if (product.flavors && product.flavors.length > 0) {
+        product.flavors.forEach(flavor => {
+          const flavorBtn = document.createElement('button');
+          flavorBtn.textContent = flavor;
+          flavorBtn.addEventListener('click', () => {
+            document.querySelectorAll('.flavors button').forEach(btn => {
+              btn.classList.remove('selected');
+            });
+            flavorBtn.classList.add('selected');
+          });
+          flavorsContainer.appendChild(flavorBtn);
+        });
+      } else {
+        flavorsContainer.innerHTML = '<p>Standard flavor</p>';
+      }
+      
+      // Create size options
+      const sizesContainer = document.querySelector('.sizes');
+      sizesContainer.innerHTML = '';
+      
+      if (product.sizes && product.sizes.length > 0) {
+        product.sizes.forEach(size => {
+          const sizeBtn = document.createElement('button');
+          sizeBtn.textContent = size;
+          sizeBtn.addEventListener('click', () => {
+            document.querySelectorAll('.sizes button').forEach(btn => {
+              btn.classList.remove('selected');
+            });
+            sizeBtn.classList.add('selected');
+          });
+          sizesContainer.appendChild(sizeBtn);
+        });
+      } else {
+        sizesContainer.innerHTML = '<p>Standard size</p>';
+      }
+
+      // Set up add to cart button
+      const addToCartBtn = document.querySelector('.add-to-cart');
+      addToCartBtn.addEventListener('click', () => {
+        const selectedFlavor = document.querySelector('.flavors button.selected');
+        const selectedSize = document.querySelector('.sizes button.selected');
+        
+        if (product.flavors.length > 0 && !selectedFlavor) {
+          alert('Please select a flavor first');
+          return;
+        }
+
+        if (product.sizes.length > 0 && !selectedSize) {
+          alert('Please select a size first');
+          return;
+        }
+
+        const cartItem = {
+          id: product.id,
+          title: product.title,
+          price: product.price,
+          image: product.images[0],
+          flavor: selectedFlavor ? selectedFlavor.textContent : 'Standard',
+          size: selectedSize ? selectedSize.textContent : 'Standard'
+        };
+
+        addToCart(cartItem);
+      });
+    }
+
+    // Cart functions
+    function addToCart(item) {
+      const user = localStorage.getItem('currentUser');
+      
+      if (!user) {
+        alert('Please login to add items to your cart');
+        window.location.href = 'auth/login.html?return=' + encodeURIComponent(window.location.pathname);
+        return;
+      }
+
+      let users = JSON.parse(localStorage.getItem('users')) || [];
+      const userIndex = users.findIndex(u => u.username === user);
+
+      if (userIndex === -1) {
+        alert('User not found');
+        return;
+      }
+
+      // Initialize cart if it doesn't exist
+      if (!users[userIndex].cart) {
+        users[userIndex].cart = [];
+      }
+      
+      // Check if item already exists in cart
+      const existingItemIndex = users[userIndex].cart.findIndex(
+        cartItem => cartItem.id === item.id && cartItem.size === item.size && cartItem.flavor === item.flavor
+      );
+
+      if (existingItemIndex !== -1) {
+        // Update quantity if item exists
+        users[userIndex].cart[existingItemIndex].quantity = 
+          (users[userIndex].cart[existingItemIndex].quantity || 1) + 1;
+      } else {
+        // Add new item to cart
+        item.quantity = 1;
+        users[userIndex].cart.push(item);
+      }
+
+      localStorage.setItem('users', JSON.stringify(users));
+      showCartNotification(`${item.title} added to cart!`);
+      updateAuthLinks();
+    }
+
+    // Show temporary cart notification
+    function showCartNotification(message) {
+      const notification = document.createElement('div');
+      notification.className = 'cart-notification';
+      notification.textContent = message;
+      document.body.appendChild(notification);
+      
+      setTimeout(() => {
+        notification.classList.add('fade-out');
+        setTimeout(() => notification.remove(), 500);
+      }, 2000);
+    }
+
+    // Initialize page
+    document.addEventListener('DOMContentLoaded', () => {
+      loadProduct();
+    });
+  </script>
+
+  <footer>
+    <div>
+      <nav>
+        <a href="index.html" class="footer">Home</a>
+        <a href="about.html" class="footer">About</a>
+        <a href="contact.html" class="footer">Contact</a>
+        <a href="faq.html" class="footer">FAQ</a>
+      </nav>
+      <small class="footer">
+        Thanks for shopping with Sweet Delights Cake Shop!
+      </small>
+    </div>
+  </footer>
+</body>
+</html>

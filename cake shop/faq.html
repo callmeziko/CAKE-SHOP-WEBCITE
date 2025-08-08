@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sweet Delights Bakery - FAQ</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* FAQ Styles - Bakery Theme */
+    .faq-section {
+      max-width: 1000px;
+      margin: 60px auto;
+      padding: 0 20px;
+    }
+    
+    .faq-section h2 {
+      text-align: center;
+      font-size: 2.2rem;
+      margin-bottom: 40px;
+      color: #e84393; /* Bakery pink */
+      font-family: 'Pacifico', cursive;
+      letter-spacing: 1px;
+    }
+    
+    .faq-item {
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 3px 10px rgba(232, 67, 147, 0.1);
+      margin-bottom: 20px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      border: 1px solid #ffd6e0;
+    }
+    
+    .faq-question {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 25px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      background-color: #fff9fb;
+    }
+    
+    .faq-question:hover {
+      background-color: #ffecf1;
+    }
+    
+    .faq-question h3 {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #5a3e2a; /* Chocolate brown */
+    }
+    
+    .toggle-icon {
+      font-size: 1.8rem;
+      font-weight: 300;
+      color: #e84393;
+      transition: all 0.3s ease;
+    }
+    
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.5s ease;
+      background: #fff9fb;
+    }
+    
+    .faq-answer p {
+      margin: 0;
+      padding: 0 25px 25px;
+      color: #5a3e2a;
+      line-height: 1.6;
+    }
+    
+    /* Active state */
+    .faq-item.active {
+      box-shadow: 0 5px 15px rgba(232, 67, 147, 0.2);
+    }
+    
+    .faq-item.active .faq-question {
+      background-color: #ffd6e0;
+    }
+    
+    .faq-item.active .faq-answer {
+      max-height: 300px;
+    }
+    
+    .faq-item.active .toggle-icon {
+      transform: rotate(45deg);
+      color: #d6337a;
+    }
+    
+    /* Responsive design */
+    @media (max-width: 768px) {
+      .faq-section h2 {
+        font-size: 1.8rem;
+      }
+      
+      .faq-question {
+        padding: 15px 20px;
+      }
+      
+      .faq-question h3 {
+        font-size: 1.1rem;
+      }
+    }
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Bakery Header -->
+  <header>
+    <div class="container">
+      <div class="header-content">
+        <div class="logo">
+          <img src="https://cdn-icons-png.flaticon.com/512/3081/3081985.png" alt="Cake Icon">
+          <span>Sweet Delights</span>
+        </div>
+        <nav>
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+          <a href="faq.html">FAQ</a>
+          <a href="cart.html" class="cart-icon">🛒<span class="cart-count">0</span></a>
+          <span id="auth-links">
+            <script>
+              const authLinks = document.getElementById("auth-links");
+              const user = localStorage.getItem("currentUser");
+
+              if (user) {
+                authLinks.innerHTML = `
+                  <a href="#" onclick="logout()">Logout from </a>
+                  <span> ${user}</span>
+                `;
+              } else {
+                authLinks.innerHTML = `
+                  <a href="auth/login.html">Login</a>
+                `;
+              }
+
+              function logout() {
+                localStorage.removeItem("currentUser");
+                window.location.reload();
+              }
+            </script>
+          </span>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- FAQ Section -->
+  <main class="container">
+    <section class="faq-section">
+      <h2>Sweet Questions</h2>
+      
+      <div class="faq-item">
+        <div class="faq-question">
+          <h3>Do you offer custom cake designs?</h3>
+          <span class="toggle-icon">+</span>
+        </div>
+        <div class="faq-answer">
+          <p>Absolutely! We specialize in custom cakes for all occasions. Please place your order at least 72 hours in advance for custom designs. For elaborate designs, we recommend 1-2 weeks notice.</p>
+        </div>
+      </div>
+      
+      <div class="faq-item">
+        <div class="faq-question">
+          <h3>How far in advance should I order?</h3>
+          <span class="toggle-icon">+</span>
+        </div>
+        <div class="faq-answer">
+          <p>Standard cakes: 24-48 hours notice<br>
+          Custom cakes: 3-7 days notice<br>
+          Wedding cakes: Minimum 3 weeks notice<br>
+          Last-minute orders may be accommodated when possible with a small rush fee.</p>
+        </div>
+      </div>
+      
+      <div class="faq-item">
+        <div class="faq-question">
+          <h3>Do you offer gluten-free or vegan options?</h3>
+          <span class="toggle-icon">+</span>
+        </div>
+        <div class="faq-answer">
+          <p>Yes! We have delicious gluten-free, dairy-free, and vegan options. Please note we prepare all products in the same kitchen, so we cannot guarantee against trace allergens.</p>
+        </div>
+      </div>
+      
+      <div class="faq-item">
+        <div class="faq-question">
+          <h3>How should I store my cake?</h3>
+          <span class="toggle-icon">+</span>
+        </div>
+        <div class="faq-answer">
+          <p>Buttercream cakes: Room temperature for up to 3 days<br>
+          Fondant cakes: Room temperature for up to 2 days<br>
+          Cream cheese frosting: Refrigerate and bring to room temperature before serving<br>
+          All cakes freeze well for up to 3 months when wrapped properly.</p>
+        </div>
+      </div>
+      
+      <div class="faq-item">
+        <div class="faq-question">
+          <h3>Do you deliver?</h3>
+          <span class="toggle-icon">+</span>
+        </div>
+        <div class="faq-answer">
+          <p>Yes! We offer local delivery within 15 miles for a small fee. Delivery for tiered cakes is mandatory for their safety. We also offer nationwide shipping for certain non-perishable items like cookies and brownies.</p>
+        </div>
+      </div>
+      
+      <div class="faq-item">
+        <div class="faq-question">
+          <h3>What ingredients do you use?</h3>
+          <span class="toggle-icon">+</span>
+        </div>
+        <div class="faq-answer">
+          <p>We use only the finest ingredients: European butter, free-range eggs, pure vanilla, and premium chocolate. Our fruit fillings are made fresh daily with seasonal produce. We never use artificial flavors or preservatives.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bakery Footer -->
+  <footer style="background-color: #ffd6e0;">
+    <div>
+      <nav>
+        <a href="index.html" class="footer">Home</a>
+        <a href="about.html" class="footer">About</a>
+        <a href="contact.html" class="footer">Contact</a>
+        <a href="faq.html" class="footer">FAQ</a>
+      </nav>
+      <small class="footer">
+        Made with love and sugar ❤️
+      </small>
+    </div>
+  </footer>
+
+  <script>
+    // FAQ Toggle Functionality
+    document.addEventListener('DOMContentLoaded', function() {
+      const faqQuestions = document.querySelectorAll('.faq-question');
+      
+      faqQuestions.forEach(question => {
+        question.addEventListener('click', () => {
+          const faqItem = question.parentElement;
+          const answer = question.nextElementSibling;
+          const icon = question.querySelector('.toggle-icon');
+          
+          // Toggle active class
+          faqItem.classList.toggle('active');
+          
+          // Change icon
+          if (faqItem.classList.contains('active')) {
+            icon.textContent = '×';
+          } else {
+            icon.textContent = '+';
+          }
+          
+          // Close other open FAQs
+          faqQuestions.forEach(otherQuestion => {
+            if (otherQuestion !== question) {
+              const otherItem = otherQuestion.parentElement;
+              otherItem.classList.remove('active');
+              otherItem.querySelector('.toggle-icon').textContent = '+';
+            }
+          });
+        });
+      });
+    });
+  </script>
+</body>
+</html>

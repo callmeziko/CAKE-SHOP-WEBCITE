@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About Us - Sneaker Shop</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header>
+    <div class="container">
+      <div class="header-content">
+        <div class="logo">
+          <img src="https://cdn-icons-png.flaticon.com/512/3081/3081985.png" alt="Cake Icon">
+          <span>Sweet Delights</span>
+        </div>
+        <nav>
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+          <a href="faq.html">FAQ</a>
+          <a href="cart.html" class="cart-icon">🛒<span class="cart-count">0</span></a>
+          <span id="auth-links">
+            <script>
+              const authLinks = document.getElementById("auth-links");
+              const user = localStorage.getItem("currentUser");
+
+              if (user) {
+                authLinks.innerHTML = `
+                  <a href="#" onclick="logout()">Logout from </a>
+                  <span> ${user}</span>
+                `;
+              } else {
+                authLinks.innerHTML = `
+                  <a href="auth/login.html">Login</a>
+                `;
+              }
+
+              function logout() {
+                localStorage.removeItem("currentUser");
+                window.location.reload();
+              }
+            </script>
+          </span>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+<img src="https://images.unsplash.com/photo-1486427944299-d1955d23e34d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Colorful Cupcakes" class="banner-img">
+
+<section class="about-content">
+  <h1>About Sneaker Shop</h1>
+  <p>Welcome to Sneaker Shop – your go-to destination for premium athletic footwear.</p>
+  <p>We curate the best sneakers from top brands like Nike, Adidas, Puma, and more. Whether you're running marathons, shooting hoops, or just enjoying a walk in the park, we've got the perfect shoe for you.</p>
+  <p>Our mission is to blend comfort, performance, and style in every pair we offer.</p>
+</section>
+
+<section>
+  <div class="cake-table-container">
+        <table class="cake-menu">
+            <thead>
+                <tr>
+                    <th>Cake</th>
+                    <th>Description</th>
+                    <th>Price</th>
+                
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>
+                        <img src="https://images.pexels.com/photos/291528/pexels-photo-291528.jpeg" alt="Chocolate Cake">
+                        <div>Chocolate Dream</div>
+                    </td>
+                    <td>Triple-layer chocolate cake with chocolate ganache</td>
+                    <td>$28.99</td>
+                    
+                </tr>
+                <tr>
+                    <td>
+                        <img src="https://images.pexels.com/photos/1055272/pexels-photo-1055272.jpeg" alt="Red Velvet Cake">
+                        <div>Red Velvet</div>
+                    </td>
+                    <td>Classic Southern-style with cream cheese frosting</td>
+                    <td>$32.99</td>
+                    
+                </tr>
+                <tr>
+                    <td>
+                        <img src="https://images.pexels.com/photos/2144200/pexels-photo-2144200.jpeg" alt="Cheesecake">
+                        <div>New York Cheesecake</div>
+                    </td>
+                    <td>Creamy classic with berry compote topping</td>
+                    <td>$26.99</td>
+                    
+                </tr>
+                <tr>
+                    <td>
+                        <img src="https://images.pexels.com/photos/132694/pexels-photo-132694.jpeg" alt="Cupcakes">
+                        <div>Assorted Cupcakes</div>
+                    </td>
+                    <td>Set of 6 premium cupcakes with various flavors</td>
+                    <td>$19.99</td>
+                    
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section class="map-section">
+  <h2>Find Our Bakery</h2>
+  <div class="map-container">
+    <iframe 
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.215209126327!2d-73.9878449245335!3d40.75798597138997!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c25855c6480299%3A0x55194ec5a1ae072e!2sTimes%20Square!5e0!3m2!1sen!2sus!4v1620000000000!5m2!1sen!2sus" 
+      width="100%" 
+      height="450" 
+      style="border:0;" 
+      allowfullscreen="" 
+      loading="lazy">
+    </iframe>
+  </div>
+  <div class="location-info">
+    <h3>Sweet Delights Bakery</h3>
+    <p>123 Baker Street, New York, NY 10001</p>
+    <p>☎ (555) 123-4567</p>
+    <p>✉ info@sweetdelights.com</p>
+    <p>🕒 Open Daily: 8:00 AM - 8:00 PM</p>
+  </div>
+</section>
+
+
+
+<footer>
+  <div>
+    <nav>
+      <a href="index.html" class="footer">Home</a>
+      <a href="about.html" class="footer">About</a>
+      <a href="contact.html" class="footer">Contact</a>
+      <a href="faq.html" class="footer">FAQ</a>
+    </nav>
+    <small class="footer">
+      Thanks for shopping with us.
+    </small>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us - Sneaker Shop</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #333;
+      color: white;
+      padding: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .contact-container {
+      max-width: 800px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+    form {
+      background: #f4f4f4;
+      padding: 2rem;
+      border-radius: 5px;
+    }
+    .form-group {
+      margin-bottom: 1rem;
+    }
+    label {
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+    input, textarea, select {
+      width: 100%;
+      padding: 0.5rem;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+    }
+    button {
+      background: #333;
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    #downloadBtn {
+      background: #4CAF50;
+      margin-top: 1rem;
+    }
+    #submissions {
+      margin-top: 2rem;
+      border-top: 1px solid #ddd;
+      padding-top: 1rem;
+    }
+  </style>
+  <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sneaker Shop</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+ 
+  
+</head>
+<body>
+  <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sneaker Shop</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+ 
+  
+  <header>
+    <div class="container">
+      <div class="header-content">
+        <div class="logo">
+          <img src="https://cdn-icons-png.flaticon.com/512/3081/3081985.png" alt="Cake Icon">
+          <span>Sweet Delights</span>
+        </div>
+        <nav>
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+          <a href="faq.html">FAQ</a>
+          <a href="cart.html" class="cart-icon">🛒<span class="cart-count">0</span></a>
+          <span id="auth-links">
+            <script>
+              const authLinks = document.getElementById("auth-links");
+              const user = localStorage.getItem("currentUser");
+
+              if (user) {
+                authLinks.innerHTML = `
+                  <a href="#" onclick="logout()">Logout from </a>
+                  <span> ${user}</span>
+                `;
+              } else {
+                authLinks.innerHTML = `
+                  <a href="auth/login.html">Login</a>
+                `;
+              }
+
+              function logout() {
+                localStorage.removeItem("currentUser");
+                window.location.reload();
+              }
+            </script>
+          </span>
+        </nav>
+      </div>
+    </div>
+  </header>
+ 
+
+  <main class="contact-container">
+    <h1>Contact Us</h1>
+    
+    <form id="contactForm">
+      <div class="form-group">
+        <label for="name">Name</label>
+        <input type="text" id="name" required>
+      </div>
+      
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" required>
+      </div>
+      
+      <div class="form-group">
+        <label for="message">Message</label>
+        <textarea id="message" rows="5" required></textarea>
+      </div>
+      
+      <button type="submit">Submit</button>
+      <p id="formStatus"></p>
+    </form>
+
+    <div id="submissions">
+      <h2>Your Submissions</h2>
+      <button id="downloadBtn">Download All Submissions</button>
+      <div id="submissionsList"></div>
+    </div>
+  </main>
+
+  <script>
+    // Load existing submissions
+    let submissions = JSON.parse(localStorage.getItem('contactSubmissions')) || [];
+    
+    // Display submission count
+    function updateUI() {
+      document.getElementById('submissionsList').innerHTML = 
+        `<p>You have ${submissions.length} saved submissions.</p>`;
+    }
+    
+    // Form submission
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const submission = {
+        name: document.getElementById('name').value,
+        email: document.getElementById('email').value,
+        message: document.getElementById('message').value,
+        date: new Date().toLocaleString()
+      };
+      
+      // Add to submissions
+      submissions.push(submission);
+      localStorage.setItem('contactSubmissions', JSON.stringify(submissions));
+      
+      // Update UI
+      document.getElementById('formStatus').textContent = 'Submission saved!';
+      document.getElementById('formStatus').style.color = 'green';
+      this.reset();
+      updateUI();
+    });
+    
+    // Download all submissions
+    document.getElementById('downloadBtn').addEventListener('click', function() {
+      if (submissions.length === 0) {
+        alert('No submissions to download!');
+        return;
+      }
+      
+      // Format all submissions
+      let content = 'SNEAKER SHOP CONTACT SUBMISSIONS\n\n';
+      submissions.forEach((sub, index) => {
+        content += `SUBMISSION #${index + 1}\n`;
+        content += `Date: ${sub.date}\n`;
+        content += `Name: ${sub.name}\n`;
+        content += `Email: ${sub.email}\n`;
+        content += `Message: ${sub.message}\n\n`;
+      });
+      
+      // Create download
+      const blob = new Blob([content], { type: 'text/plain' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'contact_submissions.txt';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    });
+    
+    // Initialize
+    updateUI();
+  </script>
+</body>
+</html>

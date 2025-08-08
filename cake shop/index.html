@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sweet Delights Cake Shop</title>
+ <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="header-content">
+        <div class="logo">
+          <img src="https://cdn-icons-png.flaticon.com/512/3081/3081985.png" alt="Cake Icon">
+          <span>Sweet Delights</span>
+        </div>
+        <nav>
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+          <a href="faq.html">FAQ</a>
+          <a href="cart.html" class="cart-icon">🛒<span class="cart-count">0</span></a>
+          <span id="auth-links">
+            <script>
+              const authLinks = document.getElementById("auth-links");
+              const user = localStorage.getItem("currentUser");
+
+              if (user) {
+                authLinks.innerHTML = `
+                  <a href="#" onclick="logout()">Logout from </a>
+                  <span> ${user}</span>
+                `;
+              } else {
+                authLinks.innerHTML = `
+                  <a href="auth/login.html">Login</a>
+                `;
+              }
+
+              function logout() {
+                localStorage.removeItem("currentUser");
+                window.location.reload();
+              }
+            </script>
+          </span>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Delicious Cakes for Every Occasion</h1>
+      <p>Handcrafted with love using the finest ingredients to make your celebrations sweeter</p>
+      <a href="#featured" class="btn">Explore Our Cakes</a>
+    </div>
+  </section>
+
+  <!-- Birthday Cakes Section -->
+  <section class="category-section" id="featured">
+    <h2>Birthday Cakes</h2>
+    <p>Make their special day unforgettable with our custom birthday cakes</p>
+    
+    <div class="carousel-container">
+      <div class="product-carousel" id="birthday-carousel">
+        <a href="product.html?id=chocolate-overload" class="brand-card">
+          <img src="https://images.unsplash.com/photo-1571115177098-24ec42ed204d?ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80" alt="Chocolate Overload Cake">
+          <h3>Chocolate Overload</h3>
+          <div class="price">$45</div>
+        </a>
+        <a href="product.html?id=vanilla-dream" class="brand-card">
+          <img src="https://images.unsplash.com/photo-1558301211-0d8c8ddee6ec?ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80" alt="Vanilla Dream Cake">
+          <h3>Vanilla Dream</h3>
+          <div class="price">$40</div>
+        </a>
+        <a href="product.html?id=rainbow-sprinkle" class="brand-card">
+          <img src="https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1050&q=80" alt="Rainbow Sprinkle Cake">
+          <h3>Rainbow Sprinkle</h3>
+          <div class="price">$50</div>
+        </a>
+        <a href="product.html?id=strawberry-shortcake" class="brand-card">
+          <img src="https://images.unsplash.com/photo-1562440499-64c9a111f713?ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80" alt="Strawberry Shortcake">
+          <h3>Strawberry Shortcake</h3>
+          <div class="price">$48</div>
+        </a>
+        <a href="product.html?id=red-velvet" class="brand-card">
+          <img src="https://images.unsplash.com/photo-1614707267537-b85aaf00c4b7?ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80" alt="Red Velvet Cake">
+          <h3>Red Velvet</h3>
+          <div class="price">$52</div>
+        </a>
+      </div>
+
+      <div class="carousel-navigation">
+        <button class="carousel-btn prev-btn" onclick="scrollCarousel('birthday-carousel', -300)">
+          ←
+        </button>
+        <button class="carousel-btn next-btn" onclick="scrollCarousel('birthday-carousel', 300)">
+          →
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Wedding Cakes Section -->
+  <section class="category-section">
+    <h2>Wedding Cakes</h2>
+    <p>Elegant designs to make your special day even more memorable</p>
+    
+    <div class="carousel-container">
+      <div class="product-carousel" id="wedding-carousel">
+        <a href="product.html?id=classic-white" class="brand-card">
+          <img src="https://images.unsplash.com/photo-1495147466023-ac5c588e2e94?ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80" alt="Classic White Wedding Cake">
+          <h3>Classic White</h3>
+          <div class="price">$250+</div>
+        </a>
+        <a href="product.html?id=floral-elegance" class="brand-card">
+          <img src="https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?ixlib=rb-1.2.1&auto=format&fit=crop&w=1050&q=80" alt="Floral Elegance Cake">
+          <h3>Floral Elegance</h3>
+          <div class="price">$300+</div>
+        </a>
+        <a href="product.html?id=naked-cake" class="brand-card">
+          <img src="https://images.unsplash.com/photo-1535254973040-607b474cb50d?ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80" alt="Naked Wedding Cake">
+          <h3>Naked Cake</h3>
+          <div class="price">$280+</div>
+        </a>
+        <a href="product.html?id=modern-geometric" class="brand-card">
+          <img src="https://images.unsplash.com/photo-1517686469429-8bdb88b9f907?ixlib=rb-1.2.1&auto=format&fit=crop&w=1050&q=80" alt="Modern Geometric Cake">
+          <h3>Modern Geometric</h3>
+          <div class="price">$350+</div>
+        </a>
+      </div>
+
+      <div class="carousel-navigation">
+        <button class="carousel-btn prev-btn" onclick="scrollCarousel('wedding-carousel', -300)">
+          ←
+        </button>
+        <button class="carousel-btn next-btn" onclick="scrollCarousel('wedding-carousel', 300)">
+          →
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cupcakes Section -->
+  <section class="category-section">
+    <h2>Cupcakes</h2>
+    <p>Perfect individual treats for any occasion</p>
+    
+    <div class="carousel-container">
+      <div class="product-carousel" id="cupcakes-carousel">
+        <a href="product.html?id=vanilla-cupcake" class="brand-card">
+          <img src="https://images.unsplash.com/photo-1603532648955-039310d9ed75?ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80" alt="Vanilla Cupcake">
+          <h3>Vanilla Cupcake</h3>
+          <div class="price">$3 each</div>
+        </a>
+        <a href="product.html?id=chocolate-cupcake" class="brand-card">
+          <img src="https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80" alt="Chocolate Cupcake">
+          <h3>Chocolate Cupcake</h3>
+          <div class="price">$3 each</div>
+        </a>
+        <a href="product.html?id=red-velvet-cupcake" class="brand-card">
+          <img src="https://images.unsplash.com/photo-1614707267537-b85aaf00c4b7?ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80" alt="Red Velvet Cupcake">
+          <h3>Red Velvet Cupcake</h3>
+          <div class="price">$3.50 each</div>
+        </a>
+        <a href="product.html?id=lemon-cupcake" class="brand-card">
+          <img src="https://images.unsplash.com/photo-1611293388250-580b08c4a145?ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80" alt="Lemon Cupcake">
+          <h3>Lemon Cupcake</h3>
+          <div class="price">$3.50 each</div>
+        </a>
+        <a href="product.html?id=carrot-cupcake" class="brand-card">
+          <img src="https://images.unsplash.com/photo-1611273426858-450d8e3c9fce?ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80" alt="Carrot Cupcake">
+          <h3>Carrot Cupcake</h3>
+          <div class="price">$3.50 each</div>
+        </a>
+      </div>
+
+      <div class="carousel-navigation">
+        <button class="carousel-btn prev-btn" onclick="scrollCarousel('cupcakes-carousel', -300)">
+          ←
+        </button>
+        <button class="carousel-btn next-btn" onclick="scrollCarousel('cupcakes-carousel', 300)">
+          →
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Video Section -->
+  <section>
+    <div class="video-container">
+      <img class="autoplay-video" src="img\Design sans titre.png" >
+       
+  </section>
+
+  <footer>
+    <div class="container">
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="faq.html">FAQ</a>
+      </nav>
+      <small>
+        Thanks for visiting Sweet Delights. All our cakes are made with love!
+      </small>
+    </div>
+  </footer>
+
+  <script>
+    // Scroll function for buttons
+    function scrollCarousel(carouselId, scrollAmount) {
+      const carousel = document.getElementById(carouselId);
+      carousel.scrollBy({
+        left: scrollAmount,
+        behavior: 'smooth'
+      });
+      
+      // Update button states after scrolling
+      setTimeout(() => updateButtonStates(carouselId), 300);
+    }
+
+    // Update button disabled states
+    function updateButtonStates(carouselId) {
+      const carousel = document.getElementById(carouselId);
+      const prevBtn = carousel.parentElement.querySelector('.prev-btn');
+      const nextBtn = carousel.parentElement.querySelector('.next-btn');
+      
+      prevBtn.disabled = carousel.scrollLeft <= 10;
+      nextBtn.disabled = carousel.scrollLeft + carousel.clientWidth >= carousel.scrollWidth - 10;
+    }
+
+    // Initialize all carousels
+    document.addEventListener('DOMContentLoaded', function() {
+      document.querySelectorAll('.product-carousel').forEach(carousel => {
+        const carouselId = carousel.id;
+        
+        // Set initial button states
+        updateButtonStates(carouselId);
+        
+        // Update on scroll
+        carousel.addEventListener('scroll', () => {
+          updateButtonStates(carouselId);
+        });
+      });
+
+      // Lazy-loading video observer
+      const videoObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.play();
+            videoObserver.unobserve(entry.target);
+          }
+        });
+      }, {threshold: 0.5});
+
+      // Initialize for all autoplay videos
+      document.querySelectorAll('.autoplay-video').forEach(video => {
+        videoObserver.observe(video);
+        video.addEventListener('ended', () => video.currentTime = 0); // For looped videos
+      });
+    });
+  </script>
+</body>
+</html>
